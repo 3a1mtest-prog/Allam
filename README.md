@@ -1,147 +1,46 @@
-# غزاوي ستور — AL-GHAZAWE STORE
+# Allam Ghaben — Portfolio
 
-متجر لبيع يوزرات إنستقرام وسناب شات وتيك توك، حسابات السوشيال ميديا، باقات سوا وتطبيقات بلس — بواجهة عربية (RTL) مبنية على **Next.js 16 + TypeScript + Tailwind CSS v4 + Supabase**، بهوية بصرية مأخوذة من دليل العلامة (أخضر نيون على أسود زمردي).
+Personal portfolio of Allam Ghaben (علام غبن). React 19 + TanStack Start, server-rendered, built to run as a Cloudflare Worker. Tailwind CSS v4, GSAP + Lenis smooth scrolling, custom cursor, layered parallax hero, and a living video portrait.
 
-> We build your digital presence and turn your ideas into success.
+## Stack
 
----
+- React 19 + TanStack Start (SSR, file-based routing under `src/routes/`)
+- Vite 7 + Bun
+- Tailwind CSS v4 (`src/styles.css`)
+- GSAP ScrollTrigger + Lenis (scroll effects), three.js available
+- Deploys as a single Cloudflare Worker (`dist/server/server.js` + `dist/client`)
 
-## المزايا
-
-- **٧ أقسام و١٥ خدمة**:
-  - يوزرات إنستقرام (مميزة، رباعية، شبه ثلاثية، مكررة، شبه أرقام، أحرف)
-  - خدمات إنستقرام (نقل يوزرات، زيادة متابعين)
-  - يوزرات سناب شات • يوزرات تيك توك
-  - حسابات سوشيال ميديا (إنستقرام، تيك توك، سناب شات)
-  - باقات سوا (SAWA) • تطبيقات بلس المعدّلة
-- **بحث وفلترة وترتيب** لحظي على كل الخدمات.
-- **سلة طلبات** محفوظة في `localStorage` مع درج جانبي وخطوة إتمام طلب.
-- **زر واتساب** عائم + في الهيدر + على كل خدمة. عند إتمام الطلب تُبنى رسالة واتساب جاهزة بكل التفاصيل ورقم طلب فريد.
-- **Supabase** لقراءة الكتالوج وتخزين الطلبات، مع رجوع تلقائي للكتالوج المدمج إذا لم تُضبط المفاتيح.
-- **SEO**: `sitemap.xml`، `robots.txt`، Open Graph، وتوليد ثابت (SSG) لكل صفحات الخدمات والأقسام.
-- **إتاحة**: دعم `prefers-reduced-motion`، تركيز واضح بلوحة المفاتيح، رابط تخطي للمحتوى، وعمل كامل بدون جافاسكربت.
-
-## التشغيل
+## Local development
 
 ```bash
-npm install
-cp .env.example .env.local   # اختياري — الموقع يعمل بدونها
-npm run dev                  # http://localhost:3000
+bun install
+bun run dev        # dev server at http://localhost:3000
 ```
+
+## Build
 
 ```bash
-npm run build      # بناء الإنتاج
-npm run start      # تشغيل نسخة الإنتاج
-npm run typecheck  # فحص الأنواع
+bun run build      # typecheck + production build (dist/)
 ```
 
-## النشر على Vercel
+## Deploy to Cloudflare (your own domain)
 
-1. **Import** المستودع من لوحة Vercel — الإعدادات الافتراضية لـ Next.js صحيحة، لا تحتاج تغيير أمر البناء أو مجلد الإخراج.
-2. أضف متغيّر البيئة التالي (Project Settings → Environment Variables):
-
-```env
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
-
-3. **Deploy**.
-
-### هل يحتاج قاعدة بيانات ليعمل؟
-
-**لا.** الموقع مصمَّم ليُنشر بدون Supabase إطلاقاً:
-
-| الحالة | ماذا يحدث |
-| --- | --- |
-| بدون أي متغيّرات Supabase | يعرض الكتالوج المدمج في `src/lib/catalog.ts`، والطلبات تُسجَّل في اللوق |
-| المفاتيح مضبوطة والجداول جاهزة | يقرأ من Supabase ويخزّن الطلبات فيها |
-| المفاتيح مضبوطة لكن القاعدة معطّلة أو الجداول ناقصة | يرجع تلقائياً للكتالوج المدمج — **البناء لا يفشل** |
-
-كل استعلامات Supabase محمية: خطأ في الاستعلام أو انقطاع في الشبكة يُسجَّل في اللوق ويُستبدل بالبيانات المدمجة، ولا يتسرّب إلى صفحة أو يوقف البناء. وكذلك `/api/orders` — يرجّع `200` دائماً حتى لو تعذّر التخزين، لأن رسالة الواتساب هي ما يُغلق الطلب فعلياً.
-
-**رسالة الواتساب تصل في كل الحالات** ولا تعتمد على قاعدة البيانات.
-
-### إضافة Supabase لاحقاً
-
-تقدر تنشر أولاً وتربط القاعدة بعدين: نفّذ `supabase/schema.sql` ثم `supabase/seed.sql`، أضف المفاتيح في Vercel، وأعد النشر (Redeploy) — متغيّرات `NEXT_PUBLIC_*` تُدمج وقت البناء فتحتاج إعادة نشر لتأخذ مفعولها.
-
-## ربط Supabase
-
-1. أنشئ مشروعاً على [supabase.com](https://supabase.com).
-2. في **SQL Editor** نفّذ `supabase/schema.sql` ثم `supabase/seed.sql`.
-3. من **Project Settings → API** انسخ المفاتيح إلى `.env.local`:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-SUPABASE_SERVICE_ROLE_KEY=...   # اختياري، يُستخدم في /api/orders فقط
-```
-
-بدون هذه المفاتيح يعمل الموقع كاملاً على الكتالوج المدمج في `src/lib/catalog.ts`، وتُسجَّل الطلبات في اللوق بدل قاعدة البيانات — ورسالة الواتساب تصل في الحالتين.
-
-### الجداول
-
-| الجدول | الوصف | القراءة العامة |
-| --- | --- | --- |
-| `categories` | أقسام المتجر | ✅ للأقسام المفعّلة |
-| `services` | الخدمات وأسعارها ومزاياها | ✅ للخدمات المفعّلة |
-| `testimonials` | آراء العملاء | ✅ للمفعّلة |
-| `orders` | الطلبات الواردة | ❌ إضافة فقط — القراءة بمفتاح `service_role` |
-
-سياسات RLS مفعّلة على الجداول الأربعة.
-
-### تعديل الخدمات والأسعار
-
-عدّل `src/lib/catalog.ts` ثم:
+1. Install wrangler: `bun add -g wrangler` then `wrangler login`.
+2. Edit `wrangler.jsonc`: set your worker `name`.
+3. Deploy:
 
 ```bash
-npm run seed:generate   # يعيد توليد supabase/seed.sql
+bun run build
+wrangler deploy
 ```
 
-ونفّذ الملف الناتج في Supabase. كل عمليات الإدخال `upsert` فآمن إعادة تشغيلها، وبهذا لا تفترق البيانات المدمجة عن قاعدة البيانات.
+4. In the Cloudflare dashboard, add your custom domain to the Worker
+   (Workers & Pages → your worker → Settings → Domains & Routes → Add custom domain).
 
-بعد ربط Supabase يمكن التعديل مباشرة من لوحة Supabase — الموقع يقرأ منها أولاً ويعيد التحقق كل ٥ دقائق (`revalidate = 300`).
+## Project layout
 
-## بيانات التواصل والهوية
-
-كل ما يخص العلامة — رقم الواتساب، الإيميل، حسابات التواصل، الشعار النصي والإحصائيات — في ملف واحد:
-
-```
-src/config/site.ts
-```
-
-## الهوية البصرية
-
-| اللون | القيمة |
-| --- | --- |
-| Deep Emerald | `#0B1F1B` |
-| Emerald | `#0F7A4D` |
-| Neon Green | `#22FF88` |
-| Mint Green | `#A7FFC8` |
-| Off-White | `#F5F7F6` |
-
-الخطوط: **Cairo** للعربية و**Archivo** للاتينية والأرقام (بديل قريب من DIN المعتمد في دليل الهوية). الشعار هو ملف `public/brand/logo.png` (PNG بخلفية شفافة)، ويُضبط مساره من `brandMark` في `src/config/site.ts` — راجع `public/brand/README.md` للاستبدال. يوجد شعار متجه احتياطي في `src/components/brand/Logo.tsx` يظهر تلقائياً لو الملف ناقص. الأنماط والتوهجات ونمط العلامة الهندسي معرّفة كأدوات Tailwind في `src/app/globals.css`.
-
-## البنية
-
-```
-src/
-├── app/                    الصفحات ومسارات الـ API و SEO
-│   ├── services/           قائمة الخدمات + صفحة كل خدمة
-│   ├── categories/[slug]/  صفحة القسم
-│   └── api/orders/         تسجيل الطلبات
-├── components/
-│   ├── brand/              الشعار
-│   ├── cart/               السلة والدرج الجانبي
-│   ├── home/               أقسام الصفحة الرئيسية
-│   ├── layout/             الهيدر والفوتر وزر واتساب
-│   ├── services/           متصفح الخدمات ولوحة الطلب
-│   └── ui/                 مكونات مشتركة
-├── config/site.ts          إعدادات العلامة والتواصل
-└── lib/
-    ├── catalog.ts          الكتالوج (المصدر الموحّد)
-    ├── data.ts             القراءة من Supabase مع رجوع آمن
-    └── supabase/           عملاء Supabase
-supabase/
-├── schema.sql              الجداول وسياسات RLS
-└── seed.sql                البيانات (مولّد)
-```
+- `src/routes/index.tsx` — the page (Hero, Profile, Instagram sections)
+- `src/components/site/` — all site components + effects
+- `src/styles.css` — theme tokens + custom styles
+- `public/assets/` — images and the portrait video
+- `src/app-meta.json` — title, description, favicon, social share image
