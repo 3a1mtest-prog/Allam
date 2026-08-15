@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteEffects } from "../components/site/SiteEffects";
-import { Hero, Nav, Playground, Profile, Reels } from "../components/site/sections";
+import {
+  Footer,
+  Hero,
+  Manifesto,
+  Nav,
+  Playground,
+  Profile,
+  Reels,
+  Ticker,
+} from "../components/site/sections";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -13,10 +22,13 @@ function Index() {
       <Nav />
       <main>
         <Hero />
+        <Ticker />
         <Profile />
+        <Manifesto />
         <Reels />
         <Playground />
       </main>
+      <Footer />
     </div>
   );
 }
