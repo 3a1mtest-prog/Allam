@@ -307,7 +307,10 @@ export function Manifesto() {
 
       {/* the question, at maximum trim */}
       <div className="pointer-events-none relative z-10 px-5 md:px-10">
-        <h2 className="mega w-[108%] text-[17.5vw] md:text-[14.6vw]">
+        {/* Full width on phones: the sheet is narrow enough that bleeding past
+            the trim would clip the question mark, and losing the punctuation
+            reads as a bug rather than as a crop. */}
+        <h2 className="mega w-full text-[16vw] md:w-[108%] md:text-[14.6vw]">
           <span className="mega-line">
             <span data-reveal-line className="block">
               What Should
